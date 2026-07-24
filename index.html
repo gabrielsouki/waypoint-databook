@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waypoint Databook — Document Library</title>
+<!--
+  Minimal host page.
+
+  The whole databook lives in databook.js, a self-contained component. In the
+  real product it read its documents from a backend at runtime; for this
+  login-free, read-only portfolio demo the data is static (data.js) and served
+  through a tiny stand-in (demo-backend.js) that stands in for that backend.
+-->
+<style>
+  html, body { height: 100%; margin: 0; }
+  #databook { height: 100%; }
+</style>
+</head>
+<body>
+
+<div id="databook"></div>
+
+<!-- static data + the stand-in backend replace the live database -->
+<script src="data.js"></script>
+<script src="demo-backend.js"></script>
+<script src="config.js"></script>
+<script src="logo.js"></script>
+<script src="databook.js"></script>
+<script>
+  montarDatabook(
+    document.getElementById("databook"),
+    window.CONFIG_DATABOOK
+  );
+</script>
+
+</body>
+</html>

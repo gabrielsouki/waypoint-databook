@@ -1,0 +1,9 @@
+# macOS
+.DS_Store
+
+# Local tooling (may contain machine paths)
+.claude/
+
+# Deploy token, never commit
+*.token
+vercel_token.txt
