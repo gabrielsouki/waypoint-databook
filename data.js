@@ -29,13 +29,20 @@ window.DATABOOK_DATA = (function () {
   ]);
   facet("situacao", ["Current", "Superseded", "Draft"]);
 
-  // Documents. All are links (no real files behind a portfolio demo); the value
-  // is the browse / filter / search / detail experience over a rich catalogue.
+  // Documents. Every one is a "file" pointing at the single bundled placeholder
+  // PDF (test-version.pdf), so Open / Download / Preview / Print all work
+  // against a real file — no backend, no per-document storage. The value of the
+  // demo is the browse / filter / search / detail experience over a rich
+  // catalogue; the attached file is the same "TEST VERSION" placeholder for all.
+  const PLACEHOLDER = "test-version.pdf";
+  const PLACEHOLDER_SIZE = 750;
   let n = 0;
   const doc = (d) => ({
     id: "wp-" + (++n).toString().padStart(3, "0"),
-    origem: "link",
-    url_externa: "#",
+    origem: "arquivo",
+    caminho: PLACEHOLDER,
+    nome_arquivo: PLACEHOLDER,
+    tamanho_bytes: PLACEHOLDER_SIZE,
     situacao: "Current",
     area: [],
     etiquetas: [],

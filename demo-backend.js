@@ -56,12 +56,14 @@ window.supabase = (function () {
             return Promise.resolve({ error: null });
           },
         },
-        // No file storage in the demo — documents are links. Guard anyway so a
-        // stray call resolves harmlessly instead of throwing.
+        // "Storage" is the single bundled placeholder PDF. createSignedUrl just
+        // hands back the file's own path (relative to the site), so the
+        // component's fetch()/open() for Open, Download, Preview and Print all
+        // resolve to test-version.pdf. Every document shares the same file.
         storage: {
           from: () => ({
-            createSignedUrl: () =>
-              Promise.resolve({ data: { signedUrl: "#" }, error: null }),
+            createSignedUrl: (path) =>
+              Promise.resolve({ data: { signedUrl: path }, error: null }),
           }),
         },
       };

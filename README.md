@@ -38,8 +38,13 @@ component runs unchanged against a tiny stand-in:
 - `data.js` holds the (fictional) documents and the filter vocabulary as static
   arrays.
 - `demo-backend.js` implements just the slice of the database client the
-  component calls — the document/vocabulary reads and an always-signed-in
-  session — so the login screen is skipped and no server is needed.
+  component calls — the document/vocabulary reads, an always-signed-in session,
+  and a storage layer that hands back one bundled placeholder PDF — so the login
+  screen is skipped and no server is needed.
+- Because there is a real file behind every document (`test-version.pdf`,
+  shared by all of them), **Open, Download, Preview and Print all work** — the
+  same code paths the product used against live storage, pointed at a static
+  file instead.
 - The component itself (`databook.js`) is the real one, with its write actions
   (upload, edit, delete) hidden in read-only mode.
 
@@ -62,7 +67,8 @@ python3 -m http.server 8080
 | `index.html` | Minimal host page. |
 | `databook.js` | The component. Self-contained, no dependencies. |
 | `data.js` | Static demo documents + filter vocabulary. |
-| `demo-backend.js` | Tiny stand-in for the live database (read-only). |
+| `demo-backend.js` | Tiny stand-in for the live database + storage (read-only). |
+| `test-version.pdf` | The single placeholder file every document opens. |
 | `config.js`, `logo.js` | Demo config and a neutral wordmark. |
 | `deploy.py` | One-file static deploy to Vercel (standard library only). |
 

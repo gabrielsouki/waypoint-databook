@@ -25,7 +25,7 @@ PROJECT = "waypoint-databook-gsouki"
 API = "https://api.vercel.com"
 
 # Only what the page needs. index.html is the host page.
-FILES = ["index.html", "data.js", "demo-backend.js", "config.js", "logo.js", "databook.js"]
+FILES = ["index.html", "data.js", "demo-backend.js", "config.js", "logo.js", "databook.js", "test-version.pdf"]
 
 
 def token():

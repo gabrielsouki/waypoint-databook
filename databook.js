@@ -1030,9 +1030,15 @@
         }, "primario"));
 
         acoes.push(acao("Download", "Generating…", async () => {
-          // Sem aba nenhuma: a resposta vem com Content-Disposition: attachment,
-          // então o navegador baixa e a página fica onde está.
-          global.location.href = await assinar(true);
+          // Fetch the file as a blob and trigger a real download via an anchor,
+          // so the page stays put. (A static file has no Content-Disposition
+          // header, so the download is done client-side.)
+          const url = await assinar(true);
+          const blob = await (await fetch(url)).blob();
+          const burl = URL.createObjectURL(blob);
+          const a = el("a", { href: burl, download: nomeDocumento(d) });
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(() => URL.revokeObjectURL(burl), 60000);
         }));
         if (renderizavel(d)) {
           acoes.push(acao("Print / PDF", "Preparing…", imprimir));
